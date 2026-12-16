@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookshelf</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Bookshelf</h1>
+      <p class="sub" id="subtitle">Your reading timeline</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="actions">
+      <input type="search" id="search" placeholder="Search title, author, notes…" aria-label="Search books">
+      <button class="btn ghost" id="calibreBtn" hidden>Calibre</button>
+      <button class="btn primary" id="addBtn">+ Add book</button>
+    </div>
+  </header>
+
+  <nav class="years" id="years" aria-label="Jump to year"></nav>
+
+  <main id="timeline" class="timeline" aria-live="polite"></main>
+
+  <!-- Book detail -->
+  <div class="overlay" id="detail" hidden>
+    <article class="panel detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+      <button class="close" data-close aria-label="Close">×</button>
+      <div class="detail-grid">
+        <div class="detail-cover">
+          <div class="cover-wrap big" id="dCover"></div>
+          <div class="cover-actions">
+            <label class="btn small ghost">Upload cover<input type="file" accept="image/*" id="dCoverFile" hidden></label>
+            <button class="btn small ghost" id="dCoverUrlBtn">From URL</button>
+            <button class="btn small ghost" id="dCoverRemove">Remove</button>
+          </div>
+        </div>
+        <div class="detail-body">
+          <input class="title-input" id="dTitle" aria-label="Title" placeholder="Title">
+          <input class="author-input" id="dAuthor" aria-label="Author" placeholder="Author">
+          <div class="meta-row">
+            <label>Finished<input type="date" id="dFinished"></label>
+            <label>Started<input type="date" id="dStarted"></label>
+            <label>Rating<span class="stars" id="dRating" role="radiogroup" aria-label="Rating"></span></label>
+          </div>
+          <label class="tags-label">Tags<input id="dTags" placeholder="e.g. fiction, sci-fi"></label>
+          <div class="notes-head">
+            <h3>Notes &amp; summary</h3>
+            <div class="seg" role="tablist">
+              <button data-mode="write" class="on" role="tab">Write</button>
+              <button data-mode="preview" role="tab">Preview</button>
+            </div>
+          </div>
+          <textarea id="dNotes" placeholder="What was it about? What stuck with you? Favourite quotes…&#10;&#10;Supports **bold**, *italic*, # headings, - lists and > quotes."></textarea>
+          <div class="notes-preview md" id="dPreview" hidden></div>
+          <footer class="detail-foot">
+            <span class="save-state" id="saveState"></span>
+            <span class="muted" id="dSource"></span>
+            <button class="btn danger small" id="dDelete">Delete</button>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Add book -->
+  <div class="overlay" id="add" hidden>
+    <form class="panel add" id="addForm" role="dialog" aria-modal="true" aria-labelledby="addHead">
+      <button type="button" class="close" data-close aria-label="Close">×</button>
+      <h2 id="addHead">Add a book</h2>
+      <label>Title<input name="title" required autocomplete="off"></label>
+      <label>Author<input name="author" autocomplete="off"></label>
+      <div class="row">
+        <label>Finished on<input type="date" name="finished_on" required></label>
+        <label>Started on<input type="date" name="started_on"></label>
+      </div>
+      <label>Cover image URL <span class="muted">(optional)</span><input name="cover_url" type="url" placeholder="https://…"></label>
+      <div class="ol">
+        <button type="button" class="btn small ghost" id="olSearch">Find cover &amp; author on Open Library</button>
+        <div class="ol-results" id="olResults"></div>
+      </div>
+      <div class="form-foot">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button class="btn primary">Add to timeline</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Calibre -->
+  <div class="overlay" id="calibre" hidden>
+    <section class="panel calibre" role="dialog" aria-modal="true" aria-labelledby="calHead">
+      <button class="close" data-close aria-label="Close">×</button>
+      <h2 id="calHead">Import from Calibre</h2>
+      <div class="row cal-bar">
+        <input type="search" id="calSearch" placeholder="Search your Calibre library">
+        <label class="inline">Finished on<input type="date" id="calDate"></label>
+        <button class="btn ghost small" id="calSync" hidden title="Import every book with a read date in Calibre">Sync read dates</button>
+      </div>
+      <p class="muted" id="calHint"></p>
+      <div class="cal-results" id="calResults"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

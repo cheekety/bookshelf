@@ -1,0 +1,17 @@
+services:
+  bookshelf:
+    build: .
+    container_name: bookshelf
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # Protect the dashboard with a login (strongly recommended if exposed to the internet)
+      BOOKSHELF_USER: reader
+      BOOKSHELF_PASSWORD: change-me
+      # --- Calibre (optional): uncomment once your library is on this server ---
+      # CALIBRE_LIBRARY: /calibre
+      # CALIBRE_READ_COLUMN: read_date   # a Calibre custom column of type "Date"
+    volumes:
+      - ./data:/data                     # your shelf, notes and covers live here
+      # - /path/to/Calibre Library:/calibre:ro
