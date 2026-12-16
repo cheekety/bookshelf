@@ -12,7 +12,7 @@ A small self-hosted dashboard for the books you've read: a **timeline of covers*
 
 ```bash
 docker compose up -d --build
-# open http://your-server:8080
+# open http://your-server:9090
 ```
 
 Edit `docker-compose.yml` first and set `BOOKSHELF_PASSWORD`. Your shelf is stored in `./data`.
@@ -28,7 +28,7 @@ BOOKSHELF_PORT=9000 BOOKSHELF_PASSWORD=secret python3 server.py
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `BOOKSHELF_PORT` | `8080` | Port to listen on |
+| `BOOKSHELF_PORT` | `9090` | Port to listen on |
 | `BOOKSHELF_HOST` | `0.0.0.0` | Bind address |
 | `BOOKSHELF_DATA` | `./data` | Where the database and covers are stored |
 | `BOOKSHELF_PASSWORD` | *(empty)* | If set, a login is required |
@@ -55,7 +55,7 @@ Put it behind your existing proxy for HTTPS, e.g. Caddy:
 
 ```
 books.example.com {
-    reverse_proxy 127.0.0.1:8080
+    reverse_proxy 127.0.0.1:9090
 }
 ```
 

@@ -6,7 +6,7 @@ It can also read a Calibre library (read-only) to import books and covers.
 
 Environment variables:
   BOOKSHELF_HOST        bind address           (default 0.0.0.0)
-  BOOKSHELF_PORT        port                   (default 8080)
+  BOOKSHELF_PORT        port                   (default 9090)
   BOOKSHELF_DATA        data directory         (default ./data)
   BOOKSHELF_PASSWORD    if set, HTTP Basic auth is required
   BOOKSHELF_USER        Basic auth username    (default "reader")
@@ -532,7 +532,7 @@ ROUTES = [
 def main():
     init_db()
     host = os.environ.get("BOOKSHELF_HOST", "0.0.0.0")
-    port = int(os.environ.get("BOOKSHELF_PORT", "8080"))
+    port = int(os.environ.get("BOOKSHELF_PORT", "9090"))
     httpd = ThreadingHTTPServer((host, port), Handler)
     print(f"Bookshelf on http://{host}:{port}  data={DATA}  calibre={CALIBRE or 'off'}"
           f"  auth={'on' if PASSWORD else 'off'}", flush=True)
